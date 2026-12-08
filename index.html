@@ -490,12 +490,14 @@ details.it{margin-top:22px;}
 
 /* Suchband (08.12.2026): ersetzt die Bauchbinde; Ziel quellen.<marke>/s?q= */
 .suchband{border-top:2px solid var(--acc);border-bottom:1px solid var(--line);background:var(--paper-2,#f7f6f2);}
-.suchband-form{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px;padding:18px 0;margin:0;}
-.suchband-form label{font-weight:600;font-size:16px;color:var(--ink);}
-.suchband-form input{flex:1 1 320px;max-width:520px;min-width:0;padding:11px 14px;border:1px solid var(--line-2);border-radius:6px;background:#fff;font:inherit;font-size:16px;color:var(--ink);}
+.suchband-form{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 0 36px;margin:0;text-align:center;}
+.suchband-titel{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.08;letter-spacing:-0.02em;color:var(--ink);margin:0;}
+.suchband-zeile{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;}
+.suchband-form input{flex:1 1 320px;max-width:560px;min-width:0;padding:13px 16px;border:1px solid var(--line-2);border-radius:2px;background:#fff;font-family:var(--sans);font-size:15px;color:var(--ink);}
 .suchband-form input:focus{outline:2px solid var(--acc);outline-offset:1px;}
-.suchband-form button{padding:11px 20px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer;}
-.suchband-form button:hover{background:var(--acc-ink);}
+.suchband-form button{display:inline-flex;align-items:center;padding:13px 22px;border:1px solid transparent;border-radius:2px;background:var(--acc);color:#fff;font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer;transition:background .15s,transform .15s;}
+.suchband-form button:hover{background:var(--acc-ink);transform:translateY(-1px);}
+.suchband-form .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 </style>
 <script type="application/ld+json">
 {
@@ -613,9 +615,12 @@ details.it{margin-top:22px;}
 <!-- SUCHBAND -->
 <div class="suchband"><div class="wrap">
   <form class="suchband-form" action="https://quellen.amtsschimmel.ai/s" method="get" role="search">
-    <label for="quellen-q">Quellen durchsuchen:</label>
-    <input id="quellen-q" name="q" type="search" placeholder="z. B. Feuerwehrsatzung Bad Boll" autocomplete="off" required>
-    <button type="submit">Suchen</button>
+    <h2 class="suchband-titel" id="suchband-titel">Quellen durchsuchen</h2>
+    <div class="suchband-zeile">
+      <label class="sr" for="quellen-q">Suchbegriff</label>
+      <input id="quellen-q" name="q" type="search" placeholder="z. B. Feuerwehrsatzung Bad Boll" autocomplete="off" required aria-labelledby="suchband-titel">
+      <button type="submit">Suchen</button>
+    </div>
   </form>
 </div></div>
 
