@@ -59,7 +59,7 @@ a{color:var(--acc);text-decoration:none;}a:hover{text-decoration:underline;}
 
 <main class="wrap legal">
   <h1>Datenschutzerklärung</h1>
-  <p class="sub">Informationen gemäß Art. 13 und 14 DSGVO · Stand 09.12.2026 (Version 2026-12.2)</p>
+  <p class="sub">Informationen gemäß Art. 13 und 14 DSGVO · Stand 10.12.2026 (Version 2026-12.3)</p>
 
   <p>Diese Erklärung gilt für den Kontext-Dienst (MCP/API) mit Anmeldung und „Mein Konto“ (Abschnitt 2), Portal und Viewer (Abschnitt 3), den Abrufdienst RAGSource-Ingest (Abschnitt 4) und die Websites ragsource.ai, amtsschimmel.ai, brandmeister.ai und paragrafenreiter.ai (Abschnitte 5 bis 7). Verantwortlich ist für alle diese Angebote derselbe Betreiber. Wenn Sie auf einen Link zu einer externen Seite klicken, verlassen Sie unsere Angebote; für diese Seiten gelten deren eigene Datenschutzhinweise.</p>
 
@@ -82,6 +82,7 @@ a{color:var(--acc);text-decoration:none;}a:hover{text-decoration:underline;}
 <tr><td><strong>Annahme- und Einwilligungsnachweis</strong> (Abschnitt 2.5): Version der Bedingungen, Produktinformationen ja/nein, Zeitpunkt, Kanal, gehashte IP, Konto-Kennung</td><td>Nachweis von Vertragsinhalt und Werbe-Einwilligung</td><td>lit. f; Art. 7 Abs. 1 DSGVO</td><td>drei Jahre nach Ende des Jahres der Annahme, auch nach Löschung des Kontos (dann pseudonym)</td></tr>
 <tr><td><strong>Aufrufprotokoll</strong> (Abschnitt 2.4.3): Metadaten je Aufruf ohne Inhalt, gehashte Kennungen</td><td>Betrieb, Sicherheit, Kontingente, Abrechnung, Erkennung unzulässiger Weitergabe (Abschnitt 2.4.4), anonyme Nutzungsstatistik</td><td>lit. f; bei Organisationen lit. b</td><td>90 Tage, danach anonyme Monatszahlen</td></tr>
 <tr><td><strong>Schutz- und Kontingentzähler:</strong> Pakete je Konto und Tag; Codes je Adresse (als Hash) und Netz; Kennzahlen zu Ihren Anfragen je Zugang</td><td>Tageskontingent, Schutz vor Massenanmeldungen und Massenabfragen</td><td>lit. b bzw. lit. f</td><td>Pakete 35 Tage; Codes 2 Tage; Anfrage-Kennzahlen 60 Minuten (Arbeitsspeicher)</td></tr>
+<tr><td><strong>Mengenzähler gegen massenhaftes Auslesen:</strong> je Konto und Tag die Zahl der Einträge, die Textmenge und die Zahl der Katalogeinträge sowie je abgerufener Quelle eine pseudonyme Kennung (HMAC mit geheimem Schlüssel); Vermerke über Schwellenüberschreitungen</td><td>Schutz des Dienstes und seiner Sammlung</td><td>lit. f; bei zugesagten Kontingenten lit. b</td><td>35 Tage</td></tr>
 <tr><td><strong>Anfragen</strong> (Abschnitt 2.4): Frage, Suchangaben, Kontextpakete</td><td>Beantwortung</td><td>lit. b</td><td>nicht gespeichert, Arbeitsspeicher bis 30 Minuten; Testzugang: bereinigte Verläufe 180 Tage (lit. f)</td></tr>
 <tr><td><strong>Betreiberprotokoll:</strong> Zeitpunkt, Handelnder, Aktion (Sperre, Tarifwechsel, Löschung), Konto-Kennung</td><td>Nachvollziehbarkeit von Eingriffen</td><td>lit. f</td><td>solange das Konto besteht und drei Jahre danach</td></tr>
 <tr><td><strong>Organisation</strong> (Abschnitt 2.9): Name, Ansprechperson, Rechtsraum, Tarif, Sitze, vereinbarte Version, Zugangsschlüssel (als Hash)</td><td>Vertrag mit der Organisation</td><td>lit. b; Ansprechperson lit. f</td><td>Vertragsdauer und sechs Monate; Rechnungsbelege nach Steuer- und Handelsrecht</td></tr></table></div>
@@ -102,6 +103,7 @@ a{color:var(--acc);text-decoration:none;}a:hover{text-decoration:underline;}
   <p>Je Werkzeugaufruf speichern wir Metadaten ohne Inhalt: Zeitpunkt, Werkzeug, Rechtsräume, Erfolg, Dauer, gehashte Zugangs-, Konto-, Organisations- und Programm-Kennung sowie eine nicht rückrechenbare, gehashte Netzkennung. Die Klartext-IP wird nie gespeichert.</p>
   <h4>2.4.4 Erkennung unzulässiger Weitergabe</h4>
   <p>Wir werten je Konto bzw. Schlüssel Nutzungskennzahlen aus (etwa Zahl der Aufrufe, genutzte Netze und Rechtsräume), um unzulässige Weitergabe von Zugängen zu erkennen (Nutzungsbedingungen § 9, § 12). Die Auswertung ist intern, zeigt nur Kennungen und Zahlen und dient nicht der Ansprache einzelner Nutzer. Rechtsgrundlage: lit. f (Schutz des Dienstes und der Vertragsbedingungen).</p>
+  <p>Wir werten außerdem aus, wie viele verschiedene Quellen und wie viel Text ein Konto an einem Tag und in sieben Tagen abruft, um massenhaftes Auslesen zu erkennen. Dafür speichern wir keine Titel, Suchtexte oder Fragen. Konten desselben Postfachs (Adressvarianten) zählen wir zusammen; dafür dient ein Hashwert der Adresse. Bei Überschreitungen erhält der Betreiber eine Meldung mit Konto-Kennung und Zahlen. Wir bilden daraus keine Interessenprofile.</p>
 
   <h3 id="kontext-2-5">2.5 Annahmeprotokoll</h3>
   <p>Jede Annahme der Nutzungsbedingungen protokollieren wir mit Zeitpunkt, Version, Kanal, gehashter IP, Rechtsraum, Konto-Kennung und dem Häkchen zu Produktinformationen; Ihre E-Mail-Adresse steht nicht darin. Das Protokoll bleibt auch nach Löschung des Kontos bestehen und ist dann pseudonym (Dauer und Rechtsgrundlage: Tabelle in Abschnitt 2.2).</p>
@@ -125,7 +127,7 @@ a{color:var(--acc);text-decoration:none;}a:hover{text-decoration:underline;}
 
   <h3 id="kontext-2-10">2.10 Speicherdauer und Löschung</h3>
   <p>Persönliche Konten ohne Organisation (ausgenommen gesperrte Konten) löschen wir nach 365 Tagen ohne Anmeldung oder Nutzung, mit Hinweis per E-Mail mindestens 30 Tage vorher (Art. 5 Abs. 1 lit. c, e DSGVO); jede Anmeldung, auch unter „Mein Konto“, setzt die Frist zurück.</p>
-  <p>Sie löschen Ihr Konto unter „Mein Konto“ oder per E-Mail; dabei entfernen wir auch Ihren Kontakt bei Brevo. Es bleiben: ein pseudonymer Datensatz (zufällige Konto-Kennung, Status, Tarif, Zeitpunkte) als Anker für das Annahmeprotokoll, der ohne die E-Mail-Adresse keiner Person mehr zuzuordnen ist, das Annahmeprotokoll (Abschnitt 2.5), das Aufrufprotokoll bis zum Ablauf seiner 90 Tage, Zähler bis 35 Tage, das Betreiberprotokoll bis drei Jahre und Sicherungen bis zum Überschreiben durch neuere Stände. Eine Löschung ist endgültig.</p>
+  <p>Sie löschen Ihr Konto unter „Mein Konto“ oder per E-Mail; dabei entfernen wir auch Ihren Kontakt bei Brevo. Es bleiben: ein pseudonymer Datensatz (zufällige Konto-Kennung, Status, Tarif, Zeitpunkte) als Anker für das Annahmeprotokoll, der ohne die E-Mail-Adresse keiner Person mehr zuzuordnen ist, das Annahmeprotokoll (Abschnitt 2.5), das Aufrufprotokoll bis zum Ablauf seiner 90 Tage, Zähler bis 35 Tage (auch die je Postfach geführten, nur Hashwert und Zahlen), das Betreiberprotokoll bis drei Jahre und Sicherungen bis zum Überschreiben durch neuere Stände. Eine Löschung ist endgültig.</p>
 
   
 <h2 id="viewer">3. Portal und Viewer: Suche und Ansicht von Dokumenten</h2>
